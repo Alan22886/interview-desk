@@ -46,7 +46,7 @@ test('JSON restores independent settings, positions and identifiers and rejects 
   const ws = M.workspace('Test');
   const q = M.card({ title:'Question', level:1, width:64, height:392, scroll:{ en:100 }, focusScroll:{ en:52 } });
   ws.settings.theme = 'stealth';
-  ws.cards.push(q);
+  ws.cards.push(q, M.card({ title:'Automatic height' }));
   const backup = M.state([ws]);
   backup.mode = 'interview';
   assert.deepEqual(M.normalize(JSON.parse(JSON.stringify(backup))), backup);

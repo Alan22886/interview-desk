@@ -17,7 +17,7 @@
       id: uid(), level: data.level === 1 ? 1 : 2,
       ...Object.fromEntries(fields.map(field => [field, text(data[field])])),
       collapsed: typeof data.collapsed === 'boolean' ? data.collapsed : data.level !== 1, width: limit(data.width, 40, 100, 100),
-      height: limit(data.height, 180, 1200, 0), scroll: positions(data.scroll), focusScroll: positions(data.focusScroll)
+      height: data.height === 0 ? 0 : limit(data.height, 180, 1200, 0), scroll: positions(data.scroll), focusScroll: positions(data.focusScroll)
     };
   }
   function positions(data) {
